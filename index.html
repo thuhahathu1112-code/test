@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《1000天生命共创计划》— 用生命影响生命</title>
+<meta name="description" content="一群普通人，1000天，把成长活成了一件温暖的事。一本由十位伙伴共同书写的成长之书。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5efe2;
+  --paper-deep:#ece3d2;
+  --ink:#2b2820;
+  --ink-soft:#5a5446;
+  --pine:#1f5a52;
+  --pine-deep:#143e38;
+  --clay:#bb6a40;
+  --gold:#c2992f;
+  --line:rgba(43,40,32,.14);
+  --shadow:rgba(31,90,82,.16);
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.9;
+  font-weight:300;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC",serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 7vw;position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pine);color:var(--paper)}
+
+/* ---------- decorative seed/leaf ---------- */
+.sprout{position:absolute;opacity:.5;pointer-events:none;z-index:1}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 7vw;backdrop-filter:blur(6px);
+  background:linear-gradient(var(--paper),rgba(245,239,226,0));
+  transition:background .4s,box-shadow .4s,padding .4s}
+.topbar.solid{background:rgba(245,239,226,.92);box-shadow:0 1px 0 var(--line);padding:12px 7vw}
+.brand{font-family:"Caveat",cursive;font-size:1.5rem;font-weight:700;color:var(--pine);letter-spacing:.5px}
+.brand small{font-family:"Noto Serif SC";font-size:.78rem;font-weight:600;color:var(--ink);margin-left:6px;letter-spacing:2px}
+.navlinks{display:flex;gap:30px;font-size:.86rem;font-weight:400}
+.navlinks a{position:relative;color:var(--ink-soft);transition:color .3s}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1.5px;background:var(--pine);transition:width .35s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a:hover::after{width:100%}
+@media(max-width:820px){.navlinks{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;padding-top:90px;padding-bottom:60px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.eyebrow{font-family:"Caveat",cursive;font-size:1.8rem;color:var(--clay);transform:rotate(-3deg);display:inline-block;margin-bottom:.4rem}
+.hero h1{font-size:clamp(2.7rem,6.5vw,4.9rem);font-weight:900;line-height:1.14;letter-spacing:1px;color:var(--ink)}
+.hero h1 .num{font-family:"Caveat",cursive;color:var(--pine);font-weight:700;font-size:1.08em}
+.tagline{font-family:"Noto Serif SC";font-size:clamp(1.2rem,2.6vw,1.7rem);font-weight:600;color:var(--pine);
+  margin-top:1.5rem;letter-spacing:3px;position:relative;display:inline-block}
+.tagline::before{content:"「";color:var(--gold)}
+.tagline::after{content:"」";color:var(--gold)}
+.lead{font-size:1.06rem;color:var(--ink-soft);margin-top:1.6rem;max-width:30em;font-weight:300}
+.cta-row{display:flex;gap:18px;margin-top:2.4rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:40px;
+  font-family:"Noto Serif SC";font-weight:600;font-size:.98rem;letter-spacing:1px;cursor:pointer;
+  transition:transform .3s,box-shadow .3s,background .3s;border:1.5px solid var(--pine)}
+.btn-primary{background:var(--pine);color:var(--paper);box-shadow:0 10px 26px var(--shadow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px var(--shadow);background:var(--pine-deep)}
+.btn-ghost{background:transparent;color:var(--pine)}
+.btn-ghost:hover{background:rgba(31,90,82,.07);transform:translateY(-3px)}
+.btn svg{width:17px;height:17px}
+
+/* book cover card */
+.cover{position:relative;justify-self:center;width:min(330px,80%);aspect-ratio:3/4.1;
+  border-radius:6px 10px 10px 6px;
+  background:
+    linear-gradient(150deg,#23645b,#184842 60%,#123b35);
+  box-shadow:
+    -10px 0 0 -2px #0e322d,
+    0 30px 60px -18px rgba(20,62,56,.6),
+    inset 14px 0 24px -16px rgba(0,0,0,.5);
+  padding:38px 30px;display:flex;flex-direction:column;color:#f3ecdb;overflow:hidden;
+  transform:rotate(2deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cover:hover{transform:rotate(0deg) translateY(-6px)}
+.cover::after{content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)}
+.cover .c-num{font-family:"Caveat",cursive;font-size:3.4rem;font-weight:700;line-height:.9;color:#e9c969}
+.cover .c-sub{font-family:"Caveat",cursive;font-size:1.35rem;color:#cfe5dd;margin-top:2px;letter-spacing:1px}
+.cover .c-title{font-family:"Noto Serif SC";font-weight:700;font-size:1.85rem;letter-spacing:4px;
+  margin-top:auto;writing-mode:vertical-rl;align-self:flex-end;height:62%;line-height:1.5}
+.cover .c-foot{position:absolute;left:30px;bottom:26px;font-size:.72rem;letter-spacing:2px;color:rgba(243,236,219,.7)}
+.cover .c-seed{position:absolute;right:-30px;bottom:-30px;width:150px;opacity:.18}
+
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  font-size:.74rem;letter-spacing:4px;color:var(--ink-soft);writing-mode:vertical-rl;
+  display:flex;align-items:center;gap:12px;opacity:.7}
+.scroll-cue::after{content:"";width:1px;height:46px;background:var(--ink-soft);animation:cue 2s infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3);opacity:.3;transform-origin:top}50%{transform:scaleY(1);opacity:.8;transform-origin:top}}
+@media(max-width:900px){.scroll-cue{display:none}}
+
+/* ---------- section base ---------- */
+section{position:relative;z-index:2}
+.band{padding:clamp(70px,11vw,130px) 0}
+.band-deep{background:var(--pine-deep);color:#ede6d6}
+.band-paper2{background:var(--paper-deep)}
+.sec-label{font-family:"Caveat",cursive;font-size:1.7rem;color:var(--clay);margin-bottom:.3rem}
+.band-deep .sec-label{color:var(--gold)}
+.sec-title{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:700;line-height:1.3;letter-spacing:1px;margin-bottom:1.6rem}
+.sec-intro{font-size:1.05rem;color:var(--ink-soft);max-width:40em;font-weight:300}
+.band-deep .sec-intro{color:rgba(237,230,214,.8)}
+
+/* about stats */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stat{background:var(--paper);padding:30px 24px;text-align:center}
+.band-paper2 .stat{background:var(--paper-deep)}
+.stat .n{font-family:"Noto Serif SC";font-size:2.5rem;font-weight:900;color:var(--pine);line-height:1}
+.stat .n .u{font-size:1rem;font-weight:600;margin-left:3px}
+.stat .l{font-size:.84rem;color:var(--ink-soft);margin-top:8px;letter-spacing:1px}
+.about-copy p{margin-bottom:1.1rem;color:var(--ink-soft)}
+.about-copy strong{color:var(--ink);font-weight:500}
+
+/* ---------- big pull quote (序言) ---------- */
+.quote-band{padding:clamp(80px,13vw,150px) 0;text-align:center;position:relative;overflow:hidden}
+.quote-band .mark{font-family:"Cormorant Garamond",serif;font-size:14rem;line-height:.6;color:var(--gold);opacity:.25;position:absolute;top:40px;left:50%;transform:translateX(-50%)}
+.bigquote{font-family:"Noto Serif SC";font-weight:600;font-size:clamp(1.5rem,4vw,2.6rem);
+  line-height:1.7;letter-spacing:2px;color:#f3ecdb;max-width:20em;margin:0 auto;position:relative}
+.bigquote em{font-style:normal;color:var(--gold)}
+.qsource{margin-top:2.4rem;font-size:.95rem;letter-spacing:2px;color:rgba(237,230,214,.7)}
+.qsource b{color:#f3ecdb;font-weight:500;font-family:"Noto Serif SC"}
+
+/* ---------- story ---------- */
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+@media(max-width:880px){.story-grid{grid-template-columns:1fr;gap:34px}}
+.story-aside{position:sticky;top:110px}
+.story-quote{font-family:"Noto Serif SC";font-size:1.5rem;font-weight:600;line-height:1.75;color:var(--pine);
+  border-left:3px solid var(--gold);padding-left:24px;letter-spacing:1px}
+.story-aside .who{margin-top:20px;font-size:.86rem;color:var(--ink-soft);letter-spacing:1px}
+.story-body p{margin-bottom:1.25rem;color:var(--ink-soft)}
+.story-body p strong{color:var(--ink);font-weight:500}
+.story-body .hl{background:linear-gradient(transparent 60%,rgba(194,153,47,.32) 60%);color:var(--ink);font-weight:400}
+
+/* ---------- five forces ---------- */
+.forces{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:3rem}
+@media(max-width:980px){.forces{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.forces{grid-template-columns:1fr}}
+.force{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 22px;
+  transition:transform .4s,box-shadow .4s,border-color .4s;position:relative;overflow:hidden}
+.band-paper2 .force{background:var(--paper)}
+.force:hover{transform:translateY(-6px);box-shadow:0 18px 36px -20px var(--shadow);border-color:var(--pine)}
+.force .fi{font-family:"Caveat",cursive;font-size:1.4rem;color:var(--clay);opacity:.7}
+.force h4{font-size:1.45rem;font-weight:700;color:var(--pine);margin:6px 0 12px;letter-spacing:3px}
+.force p{font-size:.9rem;color:var(--ink-soft);line-height:1.8}
+
+/* ---------- articles ---------- */
+.art-list{display:flex;flex-direction:column;gap:26px;margin-top:3rem}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:box-shadow .4s,transform .4s}
+.band-paper2 .article{background:var(--paper-deep)}
+.article:hover{box-shadow:0 22px 50px -28px var(--shadow)}
+.art-head{display:grid;grid-template-columns:auto 1fr;gap:28px;padding:34px 38px;align-items:start;cursor:pointer}
+@media(max-width:680px){.art-head{padding:26px 24px;gap:18px}}
+.art-no{font-family:"Cormorant Garamond",serif;font-size:3.6rem;font-style:italic;color:var(--pine);opacity:.45;line-height:.8}
+.art-head h3{font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:.5px}
+.art-hook{font-family:"Noto Serif SC";font-style:italic;color:var(--clay);font-size:1.02rem;margin-top:10px;font-weight:500}
+.art-tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:.74rem;letter-spacing:1px;color:var(--pine);border:1px solid rgba(31,90,82,.3);
+  padding:3px 12px;border-radius:20px;background:rgba(31,90,82,.05)}
+.art-toggle{grid-column:1/-1;display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+  font-family:"Noto Serif SC";font-weight:600;font-size:.92rem;color:var(--pine);letter-spacing:1px}
+.art-toggle svg{width:16px;height:16px;transition:transform .4s}
+.article[open] .art-toggle svg{transform:rotate(180deg)}
+.article[open] .art-toggle .t-open{display:none}
+.art-toggle .t-close{display:none}
+.article[open] .art-toggle .t-close{display:inline}
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+.art-full{padding:6px 38px 40px;border-top:1px dashed var(--line);margin:0 0 0;
+  animation:fade .6s ease}
+@media(max-width:680px){.art-full{padding:6px 24px 30px}}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.art-full h4{font-size:1.2rem;color:var(--pine);margin:26px 0 12px;letter-spacing:1px}
+.art-full h5{font-size:1.02rem;color:var(--clay);margin:20px 0 8px;font-weight:600;font-family:"Noto Serif SC"}
+.art-full p{margin-bottom:1.05rem;color:var(--ink-soft);font-size:1rem;line-height:1.95}
+.art-full p strong{color:var(--ink);font-weight:500;background:linear-gradient(transparent 62%,rgba(194,153,47,.28) 62%)}
+.art-full .byline{font-size:.85rem;color:var(--ink-soft);letter-spacing:2px;margin:0 0 22px;font-style:italic;font-family:"Cormorant Garamond",serif}
+.art-full ul{margin:0 0 1.1rem 1.2rem;color:var(--ink-soft)}
+.art-full li{margin-bottom:.5rem}
+.art-full .fig{text-align:center;font-size:.84rem;color:var(--ink-soft);font-style:italic;margin:18px 0;letter-spacing:1px}
+
+/* ---------- who / recommend ---------- */
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:2.8rem}
+@media(max-width:820px){.who-grid{grid-template-columns:1fr}}
+.who-card{padding:30px 26px;border-radius:16px;background:rgba(255,255,255,.5);border:1px solid var(--line)}
+.band-deep .who-card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.who-card .wi{font-family:"Caveat",cursive;font-size:2rem;color:var(--gold)}
+.who-card p{margin-top:8px;font-size:.98rem;color:rgba(237,230,214,.85)}
+
+/* ---------- final cta ---------- */
+.final{text-align:center;padding:clamp(80px,12vw,140px) 0}
+.final h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:900;line-height:1.35;letter-spacing:1px;color:var(--ink)}
+.final h2 em{font-style:normal;color:var(--pine);position:relative;white-space:nowrap}
+.final h2 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:rgba(194,153,47,.4);z-index:-1}
+.final p{color:var(--ink-soft);margin:1.6rem auto 0;max-width:30em}
+.share{margin-top:2.6rem;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.copybar{margin-top:24px;display:inline-flex;align-items:center;gap:14px;background:var(--paper-deep);
+  border:1px solid var(--line);border-radius:30px;padding:8px 8px 8px 22px;font-size:.86rem;color:var(--ink-soft)}
+.copybar button{border:none;background:var(--pine);color:var(--paper);font-family:"Noto Serif SC";
+  font-weight:600;padding:9px 20px;border-radius:22px;cursor:pointer;transition:background .3s}
+.copybar button:hover{background:var(--pine-deep)}
+
+footer{background:var(--pine-deep);color:rgba(237,230,214,.7);text-align:center;padding:50px 7vw;font-size:.85rem;letter-spacing:1px;position:relative;z-index:2}
+footer .fbrand{font-family:"Caveat",cursive;font-size:1.6rem;color:var(--gold);margin-bottom:10px}
+footer a{color:var(--gold)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--pine));z-index:60;width:0}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<div class="topbar" id="topbar">
+  <a href="#top" class="brand">1000 Days<small>生命共创计划</small></a>
+  <nav class="navlinks">
+    <a href="#about">关于本书</a>
+    <a href="#influence">用生命影响生命</a>
+    <a href="#story">一个故事</a>
+    <a href="#forces">五种力量</a>
+    <a href="#articles">书中文章</a>
+    <a href="#recommend">推荐</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<header class="hero wrap" id="top">
+  <svg class="sprout" style="top:14%;right:-40px;width:240px" viewBox="0 0 200 200" fill="none"><path d="M100 190C100 120 60 90 30 70" stroke="#1f5a52" stroke-width="2" opacity=".5"/><path d="M100 190C100 130 140 100 172 84" stroke="#1f5a52" stroke-width="2" opacity=".5"/><path d="M30 70c-18-6-22-26-14-44 20 4 30 22 24 42" fill="#1f5a52" opacity=".35"/><path d="M172 84c18-8 20-30 10-48-20 6-28 26-20 46" fill="#bb6a40" opacity=".3"/><path d="M100 190C100 150 100 110 100 64" stroke="#1f5a52" stroke-width="2" opacity=".5"/><path d="M100 64c-12-12-10-34 2-50 14 14 14 36 0 50" fill="#c2992f" opacity=".4"/></svg>
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow reveal in">一群普通人 · 1000 天</span>
+      <h1 class="reveal in d1"><span class="num">1000</span> 天<br>把成长活成<br>一件温暖的事</h1>
+      <div class="tagline reveal in d2">用生命影响生命</div>
+      <p class="lead reveal in d3">这是一本由十位伙伴共同书写的成长之书。没有口号，没有说教——只是十个普通人，用一千多个日子，互相陪伴、彼此成就，长成了更好的自己。</p>
+      <div class="cta-row reveal in d4">
+        <a href="#articles" class="btn btn-primary">阅读书中节选
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#recommend" class="btn btn-ghost">推荐给朋友
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14"/></svg></a>
+      </div>
+    </div>
+    <div class="reveal in d3">
+      <div class="cover">
+        <div class="c-num">1000<span style="font-size:1.1rem"> Days</span></div>
+        <div class="c-sub">生命共创计划</div>
+        <div class="c-title">用生命<br>影响生命</div>
+        <div class="c-foot">凤凰组 · 十人合著</div>
+        <svg class="c-seed" viewBox="0 0 200 200" fill="#e9c969"><path d="M100 20c40 30 60 70 60 110 0 30-26 50-60 50s-60-20-60-50c0-40 20-80 60-110z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">向下阅读</div>
+</header>
+
+<!-- ABOUT -->
+<section class="band band-paper2" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-label">关于本书</div>
+        <h2 class="sec-title">一本"种"出来的书</h2>
+        <div class="about-copy sec-intro">
+          <p>2022 年 5 月 2 日，十个素不相识的人，因一堂时间管理课结缘，组成了"凤凰组"。此后一千多个日子里，每个周日清晨六点半，他们准时相聚，复盘彼此一周的得失，给予支持与鼓励。</p>
+          <p>他们没有精心设计什么主题，只是在每一个相互陪伴的平凡日子里，<strong>"无心插柳"地种出了一个共同的成长主题——用生命影响生命。</strong></p>
+          <p>这本书，便是这段旅程的真实记录。它由十位作者共同书写，每个人都用自己的真实改变，验证了一件事：<strong>真正的改变不是一蹴而就，而是通过一套系统化的路径，逐步塑造出来的。</strong></p>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="stats">
+          <div class="stat"><div class="n">1000<span class="u">天</span></div><div class="l">彼此陪伴的旅程</div></div>
+          <div class="stat"><div class="n">10<span class="u">位</span></div><div class="l">共同书写的作者</div></div>
+          <div class="stat"><div class="n">151<span class="u">个</span></div><div class="l">相聚的周日清晨</div></div>
+          <div class="stat"><div class="n">100<span class="u">%</span></div><div class="l">成员更爱当下的自己</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFLUENCE / 序言 big quote -->
+<section class="band band-deep quote-band" id="influence">
+  <div class="wrap">
+    <div class="mark">"</div>
+    <p class="bigquote reveal">我们用小组集体力量种出的成长主题是<em>"用生命影响生命"</em>。这种影响，并非以爱为名的干预与捆缚，而是源于各自在道路上坚定前行——让自己愈发松弛、安定、美好，而后自然而然地<em>吸引、影响、改变</em>其他生命。</p>
+    <div class="qsource reveal d2">—— 序言二《用生命影响生命》　<b>文 / 洪澄</b></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="band" id="story">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:3rem">
+      <div class="sec-label">一个真实的故事</div>
+      <h2 class="sec-title">从"卷"到"一个都不掉队"</h2>
+    </div>
+    <div class="story-grid">
+      <aside class="story-aside reveal">
+        <div class="story-quote">践行，不是为了争先恐后，而是为了让彼此都能持续在路上，互为依靠。</div>
+        <div class="who">—— 凤凰组的一次共识会<br>"严格才是爱，包容也是爱"</div>
+      </aside>
+      <div class="story-body reveal d2">
+        <p>最初担任组长时，万端以为只要跟着老师的地图按部就班就行，却很快迎来意料之外的挑战。小组选了最严格的践行准则——漏打卡一次就乐捐 200 元，人人录下宣誓视频，信心满满。</p>
+        <p>但没过几周，她就陷入了精力负荷过大的状态：一边学规则，一边拉通共识、追踪执行、对接打分系统……更难承受的是成员间的"卷"。大家事业家庭各有牵挂，几次在群里互相较劲，她几乎一度想"躺平"。</p>
+        <p>直到一位组员的话点醒了她：我们要不停地践行，但更要不停地<strong>"觉察"</strong>，因为我们不可以"掉队"。</p>
+        <p>于是小组开了一次主题共识会——<span class="hl">"严格才是爱，包容也是爱"</span>。每个人都袒露心声，最后达成了一个深刻的共识：践行不是为了赢积分，而是为了一个都不掉队地走下去。</p>
+        <p>这成了小组此后长久走下去的根基。也是在那之后，万端真正体会到了那句话——<strong>"爱非坚持，慢以致远"</strong>。他们学会了尊重每一朵花开的时间，也重新爱上了那个在成长中一点点变好的自己。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIVE FORCES -->
+<section class="band band-paper2" id="forces">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">他们如何彼此成就</div>
+      <h2 class="sec-title">用生命影响生命的五种力量</h2>
+      <p class="sec-intro">具体到行动，他们是这样让"成长"在彼此之间自然发生的。</p>
+    </div>
+    <div class="forces">
+      <div class="force reveal d1"><div class="fi">01</div><h4>利他</h4><p>谁学到有价值的新认知、新方法，都会无私分享。"要想让自己成长，最好的方法是帮助别人成长。"</p></div>
+      <div class="force reveal d2"><div class="fi">02</div><h4>鼓励</h4><p>每一次成长与进步，总会被看见、被认可、被记住。"原来我是这样的棒！"成了组里常听到的感慨。</p></div>
+      <div class="force reveal d3"><div class="fi">03</div><h4>相信</h4><p>坚信成长的力量。一千多个日子里，从未有一刻动摇过"每个人都能收获成长果实"的相信。</p></div>
+      <div class="force reveal d4"><div class="fi">04</div><h4>担当</h4><p>从未有过一次轮值无人认领，从未有过一次有人需要支援而无人响应。真正的大爱，是自然而然的付出。</p></div>
+      <div class="force reveal d5"><div class="fi">05</div><h4>榜样</h4><p>"镜像神经元"是组里的高频词。身边同行的人坚定前行，其他人便不知不觉地以他为榜样，持续积累。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="band" id="articles">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">书中文章 · 试读</div>
+      <h2 class="sec-title">四篇写给普通人的成长心法</h2>
+      <p class="sec-intro">以下四篇文章节选自书中，由作者洪澄书写。点开每一篇，都能完整读到。它们或许能解答你心里那个"为什么越努力越挫败"的疑问。</p>
+    </div>
+
+    <div class="art-list">
+
+      <!-- Article 1 -->
+      <details class="article reveal d1">
+        <summary class="art-head">
+          <div class="art-no">01</div>
+          <div>
+            <h3>低效人生真相：你缺的不是时间，而是"觉知力"</h3>
+            <div class="art-hook">"人生最大的挑战，不是外界的环境，而是内心的迷失而不自知。"</div>
+            <div class="art-tags"><span class="tag">觉察</span><span class="tag">冥想</span><span class="tag">臣服</span><span class="tag">效能</span></div>
+            <span class="art-toggle"><span class="t-open">展开全文</span><span class="t-close">收起</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          </div>
+        </summary>
+        <div class="art-full">
+          <div class="byline">文 / 洪澄</div>
+          <p>我用了三年，读懂一句话："人生最大的挑战，不是外界的环境，而是内心的迷失而不自知。"</p>
+          <p>自从有了孩子，时间变得异常焦灼，健康、家庭、育儿、事业、个人成长……各种压力排山倒海地向我涌来。</p>
+          <p>2018 年的春节，孩子不满一岁，还在哺乳期。那几天气温很低，低到让人恨不得一天到晚躲在棉被里。但寒冬、假期、带娃的琐碎都无法阻挡我学习的心。每天早上四五点起床，穿着最厚的羽绒服，抱着注满热水的矿泉水瓶，一边聆听课程，一边书写笔记……这样的画面，在我过往的人生里是常态。</p>
+          <p>奇怪的是，一味地努力并没有让我越来越好，我的生命就像一个由无数短板组成的水桶，每个短板上还布满了大大小小的漏洞。</p>
+          <p>2022 年 5 月 2 日，我走进了叶武滨老师的易效能时间管理课堂，并在课后和同组伙伴们组成了践行小组。自此，我开启了一段更为系统的"刻意有为"的时光——早睡早起、运动、阅读、时间记录、高能要事、番茄工作法……</p>
+          <p>结果是：每一次聚焦训练一种方法都坚持得不错，但 21 天、48 天、90 天、200 天之后……每当抵达某个里程碑，行动总会不自觉地停摆。一千多天里，十几个好习惯无一不是倾注了心力，又无一不是行过之后便中断了。一个个恢宏的里程碑，全变成了失败的印记。</p>
+          <p>不停学习，不停尝试，不停行动，然后不停地体验失败。难道这就是要伴随我到终老的剧情吗？我不甘心。</p>
+          <p>当我慢慢放下"找到一个既定答案"的执念，一个看似意外却又无比契合的发现悄然降临——那便是<strong>冥想</strong>。</p>
+          <h4>1. 碌碌无为的症结</h4>
+          <p>我的头脑太忙了，内心太忙了，行动太忙了，以至于行动的飞轮一直在加速，让我没有机会直面真相，和心中那份渴望渐行渐远。</p>
+          <h4>2. 努力的陷阱</h4>
+          <p>一直以来，我都笃信"努力才能有收获"，于是走上了执着于不停努力的道路。当努力得不到结果，依然归因于努力不够。原来，我落入了努力的陷阱而毫不自知。</p>
+          <h4>3. 自我的真相</h4>
+          <p>练习冥想一年后，我慢慢松绑了那些束缚我的信条，内在腾出了空间——让我有机会认识从未真正认识的自己，听见头脑中永不停歇的声音，直面"那些我深信不疑的认知，并非完全正确"。</p>
+          <p>经过四段式的冥想之旅，我终于洞见如何用<strong>"臣服于生命的发生"</strong>来创造全新的人生效能。</p>
+          <h5>第一阶段：每日五分钟关注呼吸</h5>
+          <p>长期追求"有用""快速""效率"的模式根深蒂固，让我不自觉地攻击这个看似没用的行动，短短五分钟静坐，度秒如年。每次静坐，脑海里总迸溅出无数待办的火花，让我不由自主想立刻终止冥想。每一次练习，都充满挫败。</p>
+          <h5>第二阶段：100 天冥想训练营 + 每日书写</h5>
+          <p>这段旅程最珍贵的收获，源自每日练习后对体验的书写记录。随着书写，我得以更细致地观察内在，看见很多不曾看见的自己——原来我正在执着地追求一个不存在的幸福，我的行为模式是执着于"不停做"。</p>
+          <h5>第三阶段：去除技巧，重回简单呼吸</h5>
+          <p>我从各种书籍和课程中抽身，回归纯粹的观察呼吸。我开始体会到：冥想不是一个狭窄的、有标准的活动，它的内涵比我的理解更广袤包容。专注观察是好的冥想，频频走神也是好的冥想；说话可以是冥想，走路可以是冥想，听虫鸣鸟叫也可以是冥想。</p>
+          <h5>第四阶段：和伙伴共同携手 180 天每日冥想</h5>
+          <p>放下以往的体验与心得，完全跟随小组的规则投入其中。不再让"我想怎么做""我觉得怎样更好"来推动人生，<strong>改由用"臣服生命的发生"来创造新的人生体验。</strong>意外地，我体验到：<strong>无须刻意算计、评估、决策、安排的人生，真的棒极了！</strong></p>
+          <p>如今的我，不再收集无谓的"勋章"，开始把注意力投入生活的当下。来什么，就做什么，乐享其中。每当升起"我是不是做得不够好"的念头，我会温暖地告诉自己："嘿，这是旧模式，不用这么费力，你只需投入生活，一切便都会很好。"</p>
+          <p>在个人成长的路上，我们或许都会遇到如西西弗斯一样的困境，但要相信"我们其实都拥有选择的绝对自由"。无论此前做得怎样，无论年岁几何，都依然可能活出充满意义且不辜负的一生。</p>
+        </div>
+      </details>
+
+      <!-- Article 2 -->
+      <details class="article reveal d2">
+        <summary class="art-head">
+          <div class="art-no">02</div>
+          <div>
+            <h3>顺应成长的"道"，才能如愿生长</h3>
+            <div class="art-hook">"成长，不是战斗，而是自然而然地生长。"</div>
+            <div class="art-tags"><span class="tag">聚焦</span><span class="tag">降低难度</span><span class="tag">关注成果</span></div>
+            <span class="art-toggle"><span class="t-open">展开全文</span><span class="t-close">收起</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          </div>
+        </summary>
+        <div class="art-full">
+          <div class="byline">文 / 洪澄</div>
+          <h4>成长，为什么变得如此艰难？</h4>
+          <p>成长，无疑是让人生越来越好的一条确定性极高的路。然而，只是选择了一条正确的路，并不能确保取得确定性的成果。更有一种可能，是在成长的道路上不得要领、举步维艰，慢慢开始怀疑那份初心。</p>
+          <p>也许你曾下定决心要好好塑身，跑了几天步便放弃了；也许你曾许诺要在事业上闯出一番天地，零星学了点课程便放弃了；也许你曾被一本书、一门课震撼得相信自己将彻底蜕变，却不出几日又放弃了。</p>
+          <p>为什么那么多想要成长的人，努力找寻各种认知、方法、工具，也不断尝试，却始终不得要领，越学越挫败，越努力越萎靡？</p>
+          <h4>成长的"道"：回归自然成长的节奏</h4>
+          <p><strong>回想婴儿时期的我们，并不具备现在的人生经验、知识或道理，但那时的我们天然地顺从成长的"道"，自然生长。那样的结果便是：伟大的成长，自然而然地生发。</strong></p>
+          <p>学吃饭、学走路、学说话——每一个成长，难度都不亚于长大后面临的任何课题，但没有一次成长不是成功的。曾经如此成就的我们，为何越长大越失意？</p>
+          <p>静下心来便不难发现：长大后的我们，学会了贪多求快、急功近利；学会了做不好就停下；学会了迷失于努力中而徒劳无功。我们都忘了，曾经的自己是如何一次又一次取得巨大成就的。</p>
+          <h4>如何真正让成长发生？</h4>
+          <p class="fig">图 3-1：聚焦 · 降低难度 · 关注成果</p>
+          <h5>1. 聚焦</h5>
+          <p>婴儿时期的我们，天然地选择了<strong>成长的最佳策略——一次聚焦一个技能</strong>。立目标时先问自己："如果同时学吃饭、走路和说话，会是怎样的结果？我是要用一两年成就一个真本领，还是年年面对一个一无所获的自己？"之所以不能聚焦，一是没想过要聚焦，二是没有反复把行动拉回聚焦的目标上。</p>
+          <h5>2. 不要停止——降低难度而非放弃</h5>
+          <p><strong>比起做不好就放弃，降低难度持续向前是更好的策略。</strong>那个站都站不稳的儿时的我，会硬要自己奔跑吗？长大的我们常常变得傲慢，忘了在任何新技能面前，我们其实和儿时的自己并无不同，都需要从 0 开始慢慢积累。</p>
+          <h5>3. 关注成果——刻意训练而非机械执行</h5>
+          <p><strong>单纯的行动不一定带来成长，还需刻意训练，将每一次行动导向成果，避免为了行动而行动。</strong>学说话的我，是因单纯发音而喜悦，还是振奋于自己竟能和别人达成交流？多问自己：我当下的行动是指向成果，还是无谓地努力？</p>
+          <h4>成长，不是战斗，而是自然而然地生长</h4>
+          <p>你是否见过溪水冲开岩石的姿态？没有呐喊却昼夜不息，不择细流却自成江海。<strong>这才是成长的本来面目。</strong></p>
+          <p>我们曾用三年学会说话，却总想用三个月练就口才；曾用一千个日夜站稳脚跟，却焦虑三十天减不下腰围。时钟的精准，不该成为丈量生命的标尺，请把成长放回四季的土壤里。</p>
+          <p>真正的成长永远发生在持续积累的轨迹上。当我们学会用笨拙却扎实的脚步丈量时间，终将在某个黎明发现，那些看似缓慢的坚持，早已让生命长成不可撼动的模样。</p>
+        </div>
+      </details>
+
+      <!-- Article 3 -->
+      <details class="article reveal d3">
+        <summary class="art-head">
+          <div class="art-no">03</div>
+          <div>
+            <h3>友情的力量</h3>
+            <div class="art-hook">"这 1.7% 的时间投资，为我带来了 9 个长久支持的同行伙伴。"</div>
+            <div class="art-tags"><span class="tag">友情</span><span class="tag">长久链接</span><span class="tag">开放式交流</span></div>
+            <span class="art-toggle"><span class="t-open">展开全文</span><span class="t-close">收起</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          </div>
+        </summary>
+        <div class="art-full">
+          <div class="byline">文 / 洪澄</div>
+          <p>在现代社会，亲情和爱情占据着人际关系的重要位置。我们常常关注如何做一个好父母、如何与伴侣建立稳固的关系。然而，我们却往往忽视了友情的价值，甚至把它视为可有可无的存在。这真的是对的吗？</p>
+          <p>曾经的我，也把友情放在次要的位置。但在与"凤凰组"伙伴同行的 1000 天里，我逐渐发现：<strong>友情并非人生中的调味品，它是一种投入不多却可能带来巨大回报的美好关系。它能与亲情、爱情并肩，给予人温暖、支持，甚至助力成长。</strong></p>
+          <h4>友情里蕴藏着巨大的魔力</h4>
+          <p>如果不改变现有关系的重心，依然能获得一份额外的关系礼物，让你的生活更富足、更温暖，你会愿意吗？<strong>友情的经营远没有想象中复杂——它没有责任与承诺的压力，也不需要投入过多时间金钱，但一旦建立，便可能成为极具韧性的情感纽带。</strong>正因如此，它有了一种"超高投资回报率"的可能性。</p>
+          <h4>友情体验的转变</h4>
+          <p>每周日早上六点半，我们准时相聚在腾讯会议里，轮流复盘彼此一周的得失。这个看似偶然的事件，却让每个伙伴的成长变成了必然。与"凤凰组"伙伴的同行，彻底颠覆了我对友情的认知：</p>
+          <ul>
+            <li><strong>不求回报的陪伴是如此美妙；</strong></li>
+            <li><strong>无论遇到什么艰难困苦，都有坚强的后盾是如此美好；</strong></li>
+            <li><strong>友情也能像亲情和爱情一样，长成一棵开满花的树；</strong></li>
+            <li><strong>和一群志同道合的伙伴一起面对生命的困惑，是如此奇妙……</strong></li>
+          </ul>
+          <p>从 2022 年 5 月 2 日到 2025 年 3 月 23 日，我们共同度过了 151 个周日清晨。曾经，我那么羡慕那些"遇事有一帮人可以全然托付"的幸运儿，而如今，我也拥有了这样的幸运。</p>
+          <h4>如何经营友情</h4>
+          <h5>1. 主动出击，积极寻找志同道合的人</h5>
+          <p>比起靠随机和运气等待契合的朋友出现，更好的选择是主动去寻找那些吸引你的人。<strong>找到吸引你的人并没有那么难，秘诀是"用心"</strong>——无须投入过多时间金钱，只需在交往时用心感受，找出那些吸引你、让你渴望变得同他们一样的人。</p>
+          <h5>2. 定期相聚：保持长久链接</h5>
+          <p>每次会议仅需 2 至 3 小时，占整周时间的 1.7%。<strong>这 1.7% 的时间投资，为我带来了 9 个长久支持的同行伙伴。</strong>这无疑是我所有"关系投资"中"回报率"最高的一项。</p>
+          <h5>3. 开放式交流：无目的地交流带来意想不到的收获</h5>
+          <p><strong>松弛且开放的交流，往往比刻意追求某个结果的交流更能带来收获。</strong>我们讨论的话题超越了时间管理，延伸至人生意义、情感需求、目标追寻……这样的改变，让我在过去两年收获的真诚友谊，比以往四十年的总和还多。</p>
+          <p>让我们主动去寻找那些值得欣赏并能互相支持的人，与他们结下长久的友谊，一起在时光中成为更好的自己。</p>
+        </div>
+      </details>
+
+      <!-- Article 4 -->
+      <details class="article reveal d4">
+        <summary class="art-head">
+          <div class="art-no">04</div>
+          <div>
+            <h3>4 个让你轻松创造"个人奇迹"的反常识心法</h3>
+            <div class="art-hook">"所谓'奇迹人生'，不过是一个凡人决定不再辜负自己的每个晨曦。"</div>
+            <div class="art-tags"><span class="tag">信念</span><span class="tag">放松</span><span class="tag">新体验</span><span class="tag">记录</span></div>
+            <span class="art-toggle"><span class="t-open">展开全文</span><span class="t-close">收起</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></span>
+          </div>
+        </summary>
+        <div class="art-full">
+          <div class="byline">文 / 洪澄</div>
+          <p>你是否觉得自己的生活平淡无奇，认为奇迹永远不会降临在我们这些普通人身上？曾经的我，对此深信不疑。</p>
+          <p>随着与"凤凰组"伙伴们共同践行的深入，我一次次见证了伙伴们突破自我的蜕变，内心不由自主地涌现出惊叹："这真是一个奇迹啊！"渐渐地我意识到：<strong>每一个平凡的人，都蕴藏着创造奇迹的无限可能。</strong></p>
+          <h4>奇迹的本质</h4>
+          <p>所谓"奇迹"，指那些极难做到、不同寻常的事情。也许大多数人终其一生都无法创造影响世界的伟大奇迹，但<strong>就个人的人生而言，不断创造属于自己的奇迹，不仅可行，更是每一个人都值得拥有的</strong>。每一次突破自我限制、战胜恐惧与惰性，都是一种不同以往的生命体验——这些时刻，便是奇迹。</p>
+          <h4>奇迹的故事</h4>
+          <p>赵小红同学，曾因肩部问题被诊断需要手术，却忍着疼痛坚持慢跑，最终不仅避免了手术，还在第十个月完成了半马；君君同学，一位二孩妈妈，凭借持续慢跑和健康饮食蜕变成气质美少女；骆小舟同学，全职二孩宝妈，在两年成长中找到人生使命，开启了传播家庭教育的全新事业；青玲同学，每个周末带孩子登山，历经一年多，让曾体弱多病的孩子变得健康壮实。</p>
+          <h4>如何创造属于自己的奇迹？</h4>
+          <p class="fig">图 3-3：种下信念 · 放松身心 · 尝试新体验 · 记录奇迹</p>
+          <h5>1. 在内心种下"创造奇迹"的种子</h5>
+          <p>很多时候，我们无法创造奇迹，是因为潜意识里总认为奇迹只属于伟大人物。但<strong>只要在内心种下一个简单的种子："每个人都可以，也应该在人生中创造属于自己的奇迹。"便迈出了通向奇迹的第一步。</strong></p>
+          <h5>2. 拒绝过度用力，放松身心去行动</h5>
+          <p>许多人认为非凡成就必定来自艰苦卓绝的努力，于是对奇迹望而却步。事实上，创造奇迹的关键不在于强迫自己做出极端努力，而在于放松身心，以最松弛、最自然的方式去行动。松弛而舒服的努力，更有利于创造奇迹。</p>
+          <h5>3. 尝试不同以往的行动和体验</h5>
+          <p>奇迹的本质，正蕴藏于"非同寻常"之中。<strong>你无法在一成不变的生活轨迹中酝酿出非凡的呈现。</strong>带着好奇之心，勇敢去尝试那些你从未涉足、一直避而远之的领域吧——因为奇迹通常都隐藏在非常规里。</p>
+          <h5>4. 收集自己的每一次奇迹体验</h5>
+          <p><strong>每一次的奇迹，都是通往更多奇迹的垫脚石。</strong>给自己开一个特别的文档，标题写下"专属于我的人生奇迹"，每当有不同寻常的新体验发生，便记录下来。这些记录会成为你的成长动力，让你以过去的自己为师。</p>
+          <h4>在行动中见证奇迹生长</h4>
+          <p>当我们选择用<strong>行动代替怀疑，用微小的突破对抗惯性</strong>，每个普通人的掌纹里，都能生长出奇迹的年轮。</p>
+          <p>记住：<strong>从今天开始，把每个"我做不到"的瞬间，都变成"试试看"的起点。</strong>当你的第十个奇迹被记录时，不妨带着笑意回看第一个——那时你终将明白，<strong>所谓"奇迹人生"，不过是一个凡人决定不再辜负自己的每个晨曦。</strong></p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO / RECOMMEND -->
+<section class="band band-deep" id="recommend">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-label">这本书适合谁</div>
+      <h2 class="sec-title">如果你身边有这样的朋友</h2>
+      <p class="sec-intro">不妨把这本书递给他。</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal d1"><div class="wi">越努力越挫败的人</div><p>读了很多书、上了很多课，却总在某个里程碑后停摆——这本书会告诉你，你缺的或许不是方法，而是"觉知力"。</p></div>
+      <div class="who-card reveal d2"><div class="wi">在成长里着急的人</div><p>焦虑三十天减不下腰围，却忘了自己曾用三年学会说话。这本书帮你把成长放回四季的土壤里。</p></div>
+      <div class="who-card reveal d3"><div class="wi">渴望同行者的人</div><p>羡慕"遇事有一帮人可以托付"的幸运？这本书写的，正是一群普通人如何用 1000 天，活成彼此的后盾。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final wrap">
+  <div class="reveal">
+    <svg class="sprout" style="top:-30px;left:50%;transform:translateX(-50%);width:120px;position:relative" viewBox="0 0 100 100"><path d="M50 95V40" stroke="#1f5a52" stroke-width="2"/><path d="M50 55c-10-8-9-24 1-34 10 10 9 26-1 34z" fill="#c2992f" opacity=".5"/><path d="M50 70c8-6 22-5 30 3-8 8-22 7-30-3z" fill="#1f5a52" opacity=".4"/><path d="M50 70c-8-6-22-5-30 3 8 8 22 7 30-3z" fill="#bb6a40" opacity=".4"/></svg>
+    <h2>让我们一起<br><em>用生命影响生命</em></h2>
+    <p>当个体与个体能够真诚联结、相互影响，便能汇聚成强大的成长能量。把这本书，分享给那个你希望"越来越好"的朋友吧。</p>
+    <div class="copybar reveal d2">
+      <span id="shareurl">复制本页链接，发给朋友</span>
+      <button onclick="copyLink(this)">复制链接</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">1000 Days · 生命共创计划</div>
+  <div>一本由凤凰组十位伙伴共同书写的成长之书 · 序言与文章节选 文 / 洪澄</div>
+  <div style="margin-top:10px;opacity:.7">愿你也拥有一群"用生命影响生命"的同行者。</div>
+</footer>
+
+<script>
+// scroll reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+// topbar + progress
+const tb=document.getElementById('topbar'),pr=document.getElementById('prog');
+addEventListener('scroll',()=>{
+  tb.classList.toggle('solid',scrollY>40);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  pr.style.width=(scrollY/h*100)+'%';
+},{passive:true});
+// copy link
+function copyLink(btn){
+  const url=location.href;
+  const done=()=>{const o=btn.textContent;btn.textContent='已复制 ✓';setTimeout(()=>btn.textContent=o,1800)};
+  if(navigator.clipboard){navigator.clipboard.writeText(url).then(done).catch(done)}
+  else{const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}
+}
+</script>
+</body>
+</html>
